@@ -4,14 +4,20 @@ import { expect, type Page } from "@playwright/test";
 const BOARD = "http://localhost:8780";
 let counter = 0;
 
-/** El QR del comercio de ejemplo que abre el módulo. Espera a que SALE lo dé de alta. */
-export async function openCustomerScreen(page: Page, module: string) {
+/** Espera a que SALE dé de alta el módulo: una página abierta antes no lo muestra hasta recargarla. */
+async function waitForModule(page: Page, module: string) {
   const qr = `ejemploqr${module}`;
   const isRegistered = async () => {
     const response = await page.request.get(`/api/q/${qr}`);
     return response.ok() && (await response.json()).module !== "";
   };
   await expect.poll(isRegistered, { timeout: 30_000 }).toBe(true);
+  return qr;
+}
+
+/** El QR del comercio de ejemplo que abre el módulo. */
+export async function openCustomerScreen(page: Page, module: string) {
+  const qr = await waitForModule(page, module);
   await page.goto(`/p/q/${qr}`);
   counter += 1;
   const phone = `55${String(Date.now()).slice(-5)}${String(counter).padStart(3, "0")}`;
@@ -36,6 +42,7 @@ export async function openMerchantScreen(page: Page, module: string) {
     data: { email: "dueno@ejemplo.mx", password: "desarrollo" },
   });
   expect(response.ok()).toBe(true);
+  await waitForModule(page, module);
   await page.goto(`/panel/modulos/${module}`);
   return page.frameLocator("iframe");
 }
