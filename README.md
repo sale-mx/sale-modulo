@@ -25,10 +25,16 @@ En ese tablero pagas como cliente, aceptas el cobro como si fueras el banco, ent
 
 <img src=".github/readme/claude.gif" width="100%" alt="Claude Code: tú lo dices, Claude lo hace. La mascota de Claude Code arma cuatro módulos en un celular: un menú, una reserva con anticipo, una tarjeta de sellos y una rifa.">
 
-Abre [Claude Code](https://claude.com/claude-code) en la carpeta y dile qué quieres. Por ejemplo:
+Copia este prompt, pégalo en [Claude Code](https://claude.com/claude-code) y cambia la última línea por tu idea:
 
 ```text
-Quiero que mis clientes puedan apartar una mesa y paguen un anticipo.
+Ayúdame a crear un módulo para SALE a partir de esta plantilla:
+https://github.com/sale-mx/sale-modulo
+
+Si todavía no la tengo en esta carpeta, crea mi repositorio desde ella y clónalo.
+Antes de empezar lee README.md, CLAUDE.md y kit/contract/capabilities.md, y trabaja como dicen.
+
+Lo que quiero: [describe tu idea con tus palabras]
 ```
 
 Primero te dice si se puede. Luego lo planea contigo, lo construye con pruebas y lo revisa.
