@@ -23,11 +23,15 @@ En ese tablero pagas como cliente, aceptas el cobro como si fueras el banco, ent
 
 ## Hazlo tuyo con Claude
 
-Abre [Claude Code](https://claude.com/claude-code) en la carpeta y dile qué quieres, con tus palabras:
+<img src=".github/readme/claude.gif" width="100%" alt="Claude Code: tú lo dices, Claude lo hace. La mascota de Claude Code arma cuatro módulos en un celular: un menú, una reserva con anticipo, una tarjeta de sellos y una rifa.">
 
-> Quiero que mis clientes puedan apartar una mesa y paguen un anticipo.
+Abre [Claude Code](https://claude.com/claude-code) en la carpeta y dile qué quieres. Por ejemplo:
 
-Ya sabe qué permite SALE, qué no y cómo se trabaja aquí: primero te dice si se puede, luego lo planea contigo, lo construye con pruebas y lo revisa.
+```text
+Quiero que mis clientes puedan apartar una mesa y paguen un anticipo.
+```
+
+Primero te dice si se puede. Luego lo planea contigo, lo construye con pruebas y lo revisa.
 
 ## O hazlo a mano
 
@@ -75,3 +79,5 @@ Cada día, la acción **actualizar** de tu repositorio busca una versión nueva 
 ## Licencia
 
 El código es [MIT](LICENSE). El nombre, el logo y las ilustraciones de SALE no están incluidos (tampoco las imágenes de `.github/readme/`: quítalas del README de tu módulo), y SALE compilado (`ghcr.io/sale-mx/sale-dev`) es solo para desarrollar y probar módulos.
+
+Claude, su logo y su mascota son marcas de Anthropic. SALE no está afiliado a Anthropic ni cuenta con su respaldo.
