@@ -1,9 +1,15 @@
+<img src=".github/readme/portada.png" width="100%" alt="SALE. Módulos hechos por ti: dale algo más a cada pago.">
+
 # Módulos para SALE
+
+**[Empieza](#empieza)** · **[Con Claude](#hazlo-tuyo-con-claude)** · **[A mano](#o-hazlo-a-mano)** · **[Comandos](#comandos)** · **[Publicar](#para-publicarlo)** · **[El contrato](kit/contract/README.md)**
 
 SALE es una forma de pagar con CoDi en México: escaneas un QR, aceptas en la app de tu banco y listo.
 Un **módulo** le agrega algo a ese pago: un menú, propina, puntos, una rifa. Vive en tu servidor y se conecta a SALE por red.
 
 Este repositorio trae todo para hacer el tuyo: un módulo de ejemplo que funciona (Propina), el contrato, piezas listas y **SALE completo en tu computadora**, con banco y dinero de mentira.
+
+<img src=".github/readme/pasos.png" width="100%" alt="1. Tu módulo dice cuánto. 2. SALE manda el cobro. 3. SALE te avisa que ya pagaron.">
 
 ## Empieza
 
@@ -52,17 +58,20 @@ Ya sabe qué permite SALE, qué no y cómo se trabaja aquí: primero te dice si 
 ## Siempre al día
 
 Cada día, la acción **actualizar** de tu repositorio busca una versión nueva del kit y de SALE. Si tus pruebas pasan, la guarda en `main`. Si no pasan, no cambia nada y GitHub te avisa.
-Por eso **no edites `kit/`**: se reemplaza completo.
+
+> [!IMPORTANT]
+> Por eso **no edites `kit/`**: se reemplaza completo.
 
 ## Para publicarlo
 
 1. Que pasen `make check`, `make test`, `make e2e` y `make audit`.
 2. Sube el `Dockerfile` a donde quieras, con https y PostgreSQL 18 o más nuevo. Antes de cada versión corre `/server migrate`.
-3. Configura las variables de [dev/env.sh](dev/env.sh) con los valores reales. El secreto lo da SALE: nunca lo pongas en el repositorio.
+3. Configura las variables de [dev/env.sh](dev/env.sh) con los valores reales. El secreto lo da SALE: **nunca lo pongas en el repositorio**.
 4. Pide el alta. SALE revisa el código, los datos que guarda y los servicios que usa antes de ofrecerlo a los comercios.
 
-Por ahora el alta es solo por invitación.
+> [!NOTE]
+> Por ahora el alta es solo por invitación.
 
 ## Licencia
 
-El código es [MIT](LICENSE). El nombre, el logo y las ilustraciones de SALE no están incluidos, y SALE compilado (`ghcr.io/sale-mx/sale-dev`) es solo para desarrollar y probar módulos.
+El código es [MIT](LICENSE). El nombre, el logo y las ilustraciones de SALE no están incluidos (tampoco las imágenes de `.github/readme/`: quítalas del README de tu módulo), y SALE compilado (`ghcr.io/sale-mx/sale-dev`) es solo para desarrollar y probar módulos.
