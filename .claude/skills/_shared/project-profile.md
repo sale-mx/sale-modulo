@@ -93,6 +93,7 @@ Revisa las filas que toque tu cambio mientras escribes el código, y agrega aqu�
 | Meter texto con `innerHTML` | `textContent`, o la plantilla de Go, que escapa sola |
 | Doble toque que repite la acción | `attempt` de `sale.js` bloquea la pantalla mientras dura |
 | Error sin salida | Di qué pasó y deja intentarlo otra vez |
+| Probarla solo en celular | El marco mide de 320 a 1440 px, y es bajo si giran el teléfono: `expectFits` en `e2e/`, y mírala |
 | Mandar `sale:ready` sin nada que ofrecer | Sin él, SALE deja escribir el monto |
 
 ### 5. Datos y secretos

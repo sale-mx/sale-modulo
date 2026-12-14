@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openCustomerScreen, openMerchantScreen, pay } from "./sale";
+import { expectFits, openCustomerScreen, openMerchantScreen, pay } from "./sale";
 
 test("la propina que elige quien paga llega al comercio", async ({ page, browser }) => {
   const owner = await (await browser.newContext()).newPage();
@@ -22,4 +22,11 @@ test("la propina que elige quien paga llega al comercio", async ({ page, browser
     const earned = owner.frameLocator("iframe").locator("#earned");
     await expect(earned).toHaveText(`$${(before + 18).toFixed(2)}`, { timeout: 1_000 });
   }).toPass({ timeout: 15_000 });
+});
+
+test("las pantallas caben en celular, tablet y computadora", async ({ page }) => {
+  await openMerchantScreen(page, "propina");
+  await expectFits(page, "Porcentajes que ofreces");
+  await openCustomerScreen(page, "propina");
+  await expectFits(page, "Total de la cuenta");
 });

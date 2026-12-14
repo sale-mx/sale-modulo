@@ -17,6 +17,7 @@ async function save() {
   find("#saved").hidden = true;
   await call("PUT", "settings/percents", { percents: percents.value.split(",").map(Number) });
   find("#saved").hidden = false;
+  find("#saved").scrollIntoView({ block: "nearest" });
 }
 
 form.addEventListener("submit", (event) => {

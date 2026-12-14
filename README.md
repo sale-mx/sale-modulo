@@ -52,6 +52,12 @@ Primero te dice si se puede. Luego lo planea contigo, lo construye con pruebas y
 
 ¿Otro lenguaje? También: el contrato es solo HTTP. Conserva `kit/`, `dev/`, `e2e/` y `sale.module.json`, escucha en el puerto 8782 y publica tu ficha. En el `Makefile` cambia lo que corren `run`, `check`, `test` y `audit`, y en `.github/actions/preparar` cambia Go por lo tuyo. `make e2e` te dice si cumples el contrato.
 
+### Que se vea bien en cualquier ancho
+
+Tu pantalla se acomoda sola al marco donde la abre SALE: de **320 a 1440 px** de ancho, y bajito si giran el teléfono.
+`ui/sale.css` ya deja textos y campos en una columna que no se estira. Para usar todo el ancho pon `class="full"` en `body`, y `class="columns"` en una lista para repartirla en columnas. Lo demás, con `@media (min-width: …)`: ahí mide el marco, no la ventana.
+`expectFits`, en `e2e/sale.ts`, falla si algo se sale por un lado.
+
 ## Comandos
 
 | Comando         | Para qué                                                                      |
