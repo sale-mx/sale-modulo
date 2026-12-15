@@ -15,7 +15,7 @@ Quien pide el cambio puede no saber programar. Háblale en su idioma, corto y si
 
 Las decisiones que cambian qué hace el módulo o cómo se ve son de quien lo pidió: explícale las opciones en corto, con tu recomendación, y pregúntale. Lo que aprendas del proyecto y haya que recordar siempre va en este archivo o, con `dev-sync-skills`, en `.claude/skills/_shared/project-profile.md`.
 
-Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pidan. Cambia `id`, `name` y lo demás de `sale.module.json`, `internal/propina`, su migración (`00002`) y su prueba en `e2e/`. La migración `00001` se queda.
+Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pidan. Cambia `id`, `name` y lo demás de `sale.module.json` (también `icon.png`, `keywords` y `business_types`), `internal/propina`, su migración (`00002`) y su prueba en `e2e/`. La migración `00001` se queda.
 
 ## Reglas
 

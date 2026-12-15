@@ -8,7 +8,7 @@ Antes de construir, parte la idea en necesidades y busca cada una aquí. **Lo qu
 | Que el equipo arme la cuenta en SALE Cobros | Sí | Pantalla `team` y una propuesta |
 | Que el dueño lo configure | Sí | Pantalla `merchant` |
 | Saber que se pagó lo que propuso | Sí | Evento `payment.paid` |
-| Saber de todos los pagos del comercio | Sí, con revisión | `events.all_payments`. El comercio lo ve al encenderlo |
+| Saber de todos los pagos del comercio | Sí, con revisión | `events.all_payments`. El comercio lo acepta al encenderlo, o después si lo pides más tarde |
 | Reconocer a quien regresa | Sí, si acepta | `payer_purpose`. Recibe un código distinto en cada comercio, nunca su celular |
 | Guardar sus propios datos | Sí | En su base, separados por `install_id` |
 | Llamar a servicios ajenos | Sí, con revisión | Solo desde su servidor, declarados en `external_services` |

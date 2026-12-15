@@ -43,7 +43,7 @@ Primero te dice si se puede. Luego lo planea contigo, lo construye con pruebas y
 
 | Dónde                 | Qué                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------ |
-| `sale.module.json`    | La ficha: nombre, pantallas, eventos y quién responde. **Cambia el `id`**            |
+| `sale.module.json`    | La ficha: nombre, ícono, pantallas y cómo te buscan. **Cambia el `id`**              |
 | `internal/propina/`   | El módulo de ejemplo. Sustitúyelo por el tuyo                                        |
 | `migrations/`         | Sus tablas                                                                           |
 | `e2e/propina.spec.ts` | Su prueba de punta a punta                                                           |
@@ -82,11 +82,15 @@ Cada día, la acción **actualizar** de tu repositorio busca una versión nueva 
 
 1. Que pasen `make check`, `make test`, `make e2e` y `make audit`.
 2. Sube el `Dockerfile` a donde quieras, con https y PostgreSQL 18 o más nuevo. Antes de cada versión corre `/server migrate`.
-3. Configura las variables de [dev/env.sh](dev/env.sh) con los valores reales. El secreto lo da SALE: **nunca lo pongas en el repositorio**.
-4. Pide el alta. SALE revisa el código, los datos que guarda y los servicios que usa antes de ofrecerlo a los comercios.
+3. Completa la ficha para que los comercios te encuentren: un `icon.png` cuadrado (de 128 a 512 px, hasta 256 KB), tu página (`website`), hasta 10 palabras con las que te buscarían (`keywords`) y los giros para los que sirves (`business_types`; sin ninguno, sirves a cualquier negocio).
+4. Pide a SALE una **llave de registro**. Sirve para un módulo, una vez, y vence a los 30 días. Con tu módulo ya publicado, corre `make alta SALE=<la dirección que te dio SALE> DIRECCION=<la de tu módulo>` y pega la llave: te contesta el **secreto** una sola vez.
+5. Configura las variables de [dev/env.sh](dev/env.sh) con los valores reales, con ese secreto en `SALE_MODULE_SECRET`: **nunca lo pongas en el repositorio**.
+
+Entra como **No verificado**: lo ven tu negocio y los que SALE le asigne a tu cuenta de creador. Cuando SALE revisa el código, los datos que guarda y los servicios que usa, lo verifica y lo ven todos.
+Si después cambias la ficha (nombre, ícono, pantallas o lo que pides), avísale a SALE: hasta que lo apruebe no cambia nada.
 
 > [!NOTE]
-> Por ahora el alta es solo por invitación.
+> Por ahora las llaves son solo por invitación.
 
 ## Licencia
 

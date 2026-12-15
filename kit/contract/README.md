@@ -24,12 +24,23 @@ Un módulo es un programa aparte que se conecta a SALE **solo por red**, en el l
 ## Firma
 
 Todo lo que viaja entre servidores va firmado con [Standard Webhooks](https://www.standardwebhooks.com), en los dos sentidos y con el mismo secreto. Hay librerías oficiales para casi cualquier lenguaje.
-El secreto lo da SALE al dar de alta el módulo. Nunca va en el código, en la pantalla ni en los logs.
+El secreto lo da SALE al registrar el módulo, una sola vez. Nunca va en el código, en la pantalla ni en los logs.
 
 ## La ficha
 
 `sale.module.json` dice cómo se llama el módulo, qué pantallas tiene, qué recibe y quién responde por él. El módulo la publica en `<dirección>/sale.module.json`.
 Las rutas son relativas a esa dirección: con `https://ejemplo.mx/propina` y `"customer": "/"`, la pantalla es `https://ejemplo.mx/propina/`.
+
+Ahí también le ayudas al comercio a encontrarte: una descripción que diga **qué le resuelves**, palabras clave, los giros para los que sirve, un ícono y tu página.
+Quién hizo el módulo no lo dices tú: lo registra SALE, y es lo que ve el comercio.
+
+## Registrarlo
+
+1. SALE te da una **llave**. Sirve para un módulo, una vez, y vence a los 30 días.
+2. Con tu módulo ya publicado, mándala a [`POST /modules/v1/registrations`](openapi.yaml) con tu dirección. SALE lee tu ficha y tu ícono, y te contesta el **secreto** una sola vez.
+3. Queda como **No verificado**: lo ven tu negocio y los que SALE le asigne a tu cuenta de creador. Al verificarlo lo ven todos.
+
+SALE guarda la ficha como estaba al registrarla. Si cambias el nombre, el ícono, las pantallas o lo que pides, avísale: hasta que lo apruebe no cambia nada.
 
 ## Dinero
 
