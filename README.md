@@ -86,9 +86,9 @@ Cada día, la acción **actualizar** de tu repositorio busca una versión nueva 
 1. Que pasen `make check`, `make test`, `make e2e` y `make audit`.
 2. Prepara dónde publicarlo: el `Dockerfile`, con https y PostgreSQL 18 o más nuevo. Antes de cada versión corre `/server migrate`.
 3. Completa la ficha para que los comercios te encuentren: un `icon.png` cuadrado (de 128 a 512 px, hasta 256 KB), tu página (`website`), hasta 10 palabras con las que te buscarían (`keywords`) y los giros para los que sirves (`business_types`; sin ninguno, sirves a cualquier negocio).
-4. Pide una **llave de registro** a [sale@crucerlabs.com](mailto:sale@crucerlabs.com). Sirve para un módulo, una vez, y vence a los 30 días. Con ella te da su dirección (`SALE_CORE_URL`) y la de sus tres apps (`SALE_ORIGIN`, `SALE_COBROS_ORIGIN`, `SALE_NEGOCIO_ORIGIN`). Dile también cuál es tu negocio en SALE: es el que podrá probarlo.
-5. Publícalo con las variables de [dev/env.sh](dev/env.sh) y los valores reales que te dio SALE, salvo `SALE_MODULE_SECRET`: ahí pon un secreto provisional tuyo (`whsec_` y base64, por ejemplo `echo "whsec_$(openssl rand -base64 32)"`). No uses el de `dev/env.sh`: es público y cualquiera podría mandarte pagos falsos.
-6. Corre `make registro SALE=<SALE_CORE_URL> DIRECCION=<la de tu módulo>` y pega la llave: te contesta el **secreto** una sola vez.
+4. Pide una **llave de registro** a [sale@crucerlabs.com](mailto:sale@crucerlabs.com). Sirve para un módulo, una vez, y vence a los 30 días. Dile también cuál es tu negocio en SALE: es el que podrá probarlo.
+5. Publícalo con las direcciones de SALE de [kit/produccion.env](kit/produccion.env), tu `MODULE_DATABASE_URL` y `SALE_MODULE_SECRET`. En este último pon por ahora un secreto provisional tuyo (`whsec_` y base64, por ejemplo `echo "whsec_$(openssl rand -base64 32)"`). No uses el de `dev/env.sh`: es público y cualquiera podría mandarte pagos falsos.
+6. Corre `make registro DIRECCION=<la de tu módulo>` y pega la llave: te contesta el **secreto** una sola vez.
 7. Cambia el provisional por ese secreto en `SALE_MODULE_SECRET` de tu servidor. **Nunca lo pongas en el repositorio.**
 
 Entra como **No verificado**: lo ven tu negocio y los que SALE le asigne a tu cuenta de creador. Cuando SALE revisa el código, los datos que guarda y los servicios que usa, lo verifica y lo ven todos. Solo aprueba módulos que cumplen [lo que permite la ley](kit/contract/legal.md). Si SALE quita un negocio de tu lista, se le apaga y deja de mandarte sus eventos.

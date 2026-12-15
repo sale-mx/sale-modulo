@@ -3,6 +3,7 @@ export MODULE_ID := $(shell sed -n 's/.*"id": *"\([a-z]*\)".*/\1/p' sale.module.
 COMPOSE := docker compose -f dev/compose.yaml
 ENV := . dev/env.sh &&
 PLANTILLA := https://github.com/sale-mx/sale-modulo
+SALE ?= $(shell sed -n 's/^SALE_CORE_URL=//p' kit/produccion.env)
 SKILLS := sale-viabilidad dev-spec dev-feature dev-review dev-debug dev-pr dev-address-pr-feedback dev-sync-skills
 
 .PHONY: dev sale run check test e2e conforme audit registro alta logs kit contrato stop
@@ -37,8 +38,8 @@ audit: ## Vulnerabilidades conocidas en dependencias
 	go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 	cd e2e && pnpm audit
 
-registro: ## Registra tu módulo publicado: make registro SALE=<dirección de SALE> DIRECCION=<la de tu módulo>
-	@test -n "$(SALE)" -a -n "$(DIRECCION)" || { echo "Uso: make registro SALE=https://… DIRECCION=https://tu-modulo.mx"; exit 1; }
+registro: ## Registra tu módulo publicado: make registro DIRECCION=<la de tu módulo>
+	@test -n "$(SALE)" -a -n "$(DIRECCION)" || { echo "Uso: make registro DIRECCION=https://tu-modulo.mx"; exit 1; }
 	@read -rsp "Llave que te dio SALE: " llave && echo && \
 		curl -sS --fail-with-body --json "{\"key\":\"$$llave\",\"address\":\"$(DIRECCION)\"}" "$(SALE)/modules/v1/registrations" && echo && \
 		echo "Guarda el secreto en tu servidor como SALE_MODULE_SECRET: no se vuelve a ver."
