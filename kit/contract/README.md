@@ -40,7 +40,7 @@ Quién hizo el módulo no lo dices tú: lo registra SALE, y es lo que ve el come
 
 ## Registrarlo
 
-1. SALE te da una **llave**. Sirve para un módulo, una vez, y vence a los 30 días.
+1. Pídele una **llave** a SALE en [sale@crucerlabs.com](mailto:sale@crucerlabs.com). Sirve para un módulo, una vez, y vence a los 30 días. Ahí mismo se piden las aprobaciones, una dirección o un secreto nuevo. Nunca mandes una llave ni un secreto por correo.
 2. Con tu módulo ya publicado, mándala a [`POST /modules/v1/registrations`](openapi.yaml) con tu dirección. SALE lee tu ficha y tu ícono, y te contesta el **secreto** una sola vez.
 3. Queda como **No verificado**: lo ven tu negocio y los que SALE le asigne a tu cuenta de creador. Al verificarlo lo ven todos.
 

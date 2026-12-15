@@ -42,7 +42,7 @@ Sin formato fijo.
 ## 7. Ambientes
 
 - **Local:** `make dev`. Para depurar: el tablero `http://localhost:8780` enseña los eventos entregados, y `make logs` lo que dice SALE. Ahí el módulo sale verificado y hecho por SALE.
-- **Producción:** donde la persona lo publique (`Dockerfile`, https, PostgreSQL 18+), con las variables de `dev/env.sh` y los valores que da SALE. Se registra una sola vez con `make alta`; después, cada cambio de ficha lo aprueba SALE (`kit/contract/README.md`, "Cambiar la ficha").
+- **Producción:** donde la persona lo publique (`Dockerfile`, https, PostgreSQL 18+), con las variables de `dev/env.sh` y los valores que da SALE. Se registra una sola vez con `make registro`; después, cada cambio de ficha lo aprueba SALE (`kit/contract/README.md`, "Cambiar la ficha").
 
 ## 8. Fronteras de confianza
 
@@ -119,7 +119,7 @@ Revisa las filas que toque tu cambio mientras escribes el código, y agrega aqu�
 |---|---|
 | Mover o quitar una ruta de `screens` o `events` al cambiar la ficha | SALE usa la ficha aprobada: deja las dos rutas hasta que apruebe la nueva |
 | Cambiar el `id` de un módulo ya registrado | El `id` no cambia: otro `id` es otro módulo, con otra llave |
-| Pedirle la llave o el secreto a la persona en el chat | Ella escribe la llave en `make alta` y pone el secreto en su servidor |
+| Pedirle la llave o el secreto a la persona en el chat | Ella escribe la llave en `make registro` y pone el secreto en su servidor |
 
 ## 10. Pantallas
 

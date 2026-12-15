@@ -17,7 +17,7 @@ Las decisiones que cambian qué hace el módulo o cómo se ve son de quien lo pi
 
 Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pidan. Cambia `internal/propina`, su migración (`00002`), su prueba en `e2e/` e `icon.png`, y en `sale.module.json` `id`, `name`, `description`, `website`, `keywords` y `business_types`. La migración `00001` se queda. Quién hizo el módulo no va en la ficha: lo registra SALE.
 
-**Publicar y registrar lo hace la persona**, siguiendo "Para publicarlo" del `README.md`. La llave la escribe ella en su terminal con `make alta`, y el secreto que le contesta lo pone ella en su servidor: nunca se los pidas en el chat ni los guardes en el repositorio. Tú preparas la ficha y le dices qué revisará SALE.
+**Publicar y registrar lo hace la persona**, siguiendo "Para publicarlo" del `README.md`. La llave la escribe ella en su terminal con `make registro`, y el secreto que le contesta lo pone ella en su servidor: nunca se los pidas en el chat ni los guardes en el repositorio. Tú preparas la ficha y le dices qué revisará SALE.
 
 ## Reglas
 
