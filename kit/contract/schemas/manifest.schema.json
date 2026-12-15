@@ -64,6 +64,15 @@
       "maxLength": 40,
       "description": "Para qué reconoce a quien paga, en infinitivo y sin «tu» ni «su»: «sumar puntos». Vacío, nunca recibe payer_ref."
     },
+    "camera": {
+      "type": "object",
+      "description": "Para qué usa la cámara, en infinitivo y sin «tu» ni «su». Lo acepta cada comercio; en la pantalla de quien paga, además, SALE le pregunta a cada persona. Vacío, no la pide.",
+      "additionalProperties": false,
+      "properties": {
+        "business": { "type": "string", "maxLength": 40, "description": "En las pantallas team y merchant: «leer códigos de barras». Pide al menos una de ellas." },
+        "customer": { "type": "string", "maxLength": 40, "description": "En la pantalla customer: «leer cupones». Pide esa pantalla." }
+      }
+    },
     "is_paid": { "type": "boolean", "default": false, "description": "Tendrá cuota para el comercio." },
     "stores": { "type": "array", "items": { "type": "string" }, "description": "Qué datos guarda y por cuánto tiempo. Se usa en la revisión." },
     "external_services": {

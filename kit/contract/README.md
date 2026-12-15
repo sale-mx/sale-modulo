@@ -34,7 +34,7 @@ Las rutas son relativas a esa dirección: con `https://ejemplo.mx/propina` y `"c
 Ahí también le ayudas al comercio a encontrarte: una descripción que diga **qué le resuelves**, palabras clave, los giros para los que sirve, un ícono y tu página.
 Quién hizo el módulo no lo dices tú: lo registra SALE, y es lo que ve el comercio.
 
-**Qué ve el comercio** en la ficha del módulo: nombre, ícono, descripción, quién lo hizo, tu página, giros, dónde lo va a usar (según tus pantallas) qué recibe ("Se entera de todos tus pagos" o "Reconoce a quien te paga para {payer_purpose}") y, con `is_paid`, "Gratis por ahora". Lo busca por nombre, descripción, creador, `keywords` y giros; las `keywords` no se enseñan. `stores`, `external_services` y `operator` solo los lee SALE al revisarlo.
+**Qué ve el comercio** en la ficha del módulo: nombre, ícono, descripción, quién lo hizo, tu página, giros, dónde lo va a usar (según tus pantallas), qué recibe ("Se entera de todos tus pagos", "Reconoce a quien te paga para {payer_purpose}", "Puede usar la cámara en SALE Cobros y en tu panel para {camera.business}" o "Puede usar la cámara de tus clientes para {camera.customer}, solo si cada quien lo permite") y, con `is_paid`, "Gratis por ahora". Lo busca por nombre, descripción, creador, `keywords` y giros; las `keywords` no se enseñan. `stores`, `external_services` y `operator` solo los lee SALE al revisarlo.
 
 **Cuándo SALE rechaza la ficha:** si no contesta 200 en 10 segundos sin redirigir (tampoco de http a https ni a `www`), si pesa más de 64 KB, si trae campos que no están en el [esquema](schemas/manifest.schema.json) o textos con espacios al inicio o al final, o si tu dirección no está en internet con https. El ícono es PNG y SALE lo vuelve a codificar.
 
@@ -54,7 +54,7 @@ SALE usa la ficha que aprobó, no la que publiques después. Si cambias el nombr
 
 - Mientras tanto, **no quites ni muevas rutas** de `screens` o `events`: deja funcionando las viejas y las nuevas.
 - Desde que pidas la aprobación hasta que SALE la aplique, no vuelvas a publicar la ficha ni el ícono: si cambia un solo byte, se rechaza y hay que pedirla otra vez.
-- Lo que pidas de más (`all_payments` o un `payer_purpose` distinto) lo acepta cada comercio por su cuenta.
+- Lo que pidas de más (`all_payments`, `camera` o un motivo distinto en `payer_purpose` o en `camera`) lo acepta cada comercio por su cuenta.
 - El `id` no cambia nunca: otro `id` es otro módulo, con otra llave.
 - Si cambias de dirección o se filtra tu secreto, pídeselo a SALE: lo cambia sin registrar otra vez. El secreto nuevo vale en cuanto SALE lo aplica, así que cámbialo de inmediato en tu servidor; los eventos que fallen mientras tanto se reintentan.
 

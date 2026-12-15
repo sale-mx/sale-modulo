@@ -17,6 +17,7 @@ Lo que ya hace SALE por ti: solo SALE cobra, el dinero llega directo a la cuenta
 | Promociones y descuentos | Se puede | Con condiciones y vigencia a la vista, y cumpliéndolas | LFPC arts. 46 a 50 |
 | Saldo a favor, monedero o tarjeta de regalo | Depende | Solo se canjea en ese comercio y nunca se cambia por efectivo. Desde 645 UMA por operación hay obligaciones contra el lavado de dinero | Ley Fintech art. 24 fr. II · LFPIORPI art. 17 fr. II |
 | Pedir datos de quien paga, como su nombre o su correo | Depende | Solo lo necesario, con tu aviso de privacidad. Datos de salud o de creencias, casi nunca | LFPDPPP arts. 7, 8 y 15 |
+| Usar la cámara, o pedir una foto, de quien paga | Depende | Solo para lo que dice `camera.customer`, con tu aviso de privacidad: la imagen de una persona es un dato personal. Reconocer caras, pregunta a SALE antes | LFPDPPP arts. 7, 8 y 15 |
 | Mandar datos de quien paga a otro servicio | Depende | Tu aviso de privacidad lo dice, la persona lo acepta y SALE lo revisa en `external_services` | LFPDPPP arts. 35 y 36 · LFPC art. 76 Bis |
 | Bebidas alcohólicas | Depende | Nunca a menores, y con los permisos de su estado | Ley General de Salud art. 220 |
 | Farmacias y medicamentos, casinos con permiso, entidades financieras | Depende | pey pide autorización previa por escrito. Pregunta a SALE antes de construir | pey Anexo C.2 |
@@ -81,6 +82,7 @@ Aplica la Ley Federal de Protección de Datos Personales en Posesión de los Par
 - **Pide lo mínimo** y úsalo solo para lo que dijiste (arts. 11 y 12). Para otro fin, vuelve a pedir permiso.
 - **Datos financieros:** consentimiento expreso (art. 7). Tu módulo de todos modos nunca pide celular, CLABE, tarjeta ni datos del banco.
 - **Datos sensibles** (salud, origen, religión, preferencia sexual, opiniones políticas): consentimiento expreso y por escrito, con firma (art. 8). Si tu idea los necesita, pregunta a SALE antes.
+- **Imágenes:** una foto o un video donde se ve a alguien es un dato personal, también si llega por un campo para subir archivos. Úsalo solo para tu motivo, no lo guardes si no hace falta y dilo en tu aviso.
 - **Pasarlos a otro servicio** es una transferencia: dilo en tu aviso y pide que lo acepten (arts. 35 y 36). Además, declara ese servicio en `external_services`.
 - **Cuídalos** con medidas de seguridad (art. 18), y si se filtran, avisa de inmediato a las personas afectadas (art. 19).
 - Lo que SALE te da de quien paga (el código de `payer_purpose`) solo sirve para el propósito que aceptó. No lo cruces con otros datos para saber quién es.

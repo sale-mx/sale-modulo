@@ -10,7 +10,9 @@ Antes de construir, parte la idea en necesidades y busca cada una aquí. **Lo qu
 | Saber que se pagó lo que propuso | Sí | Evento `payment.paid` |
 | Saber en qué QR (mesa o caja) se pidió | Sí | `point` del evento `payment.paid` |
 | Leer códigos de barras en la caja | Sí | Con un lector USB o Bluetooth, que escribe en un campo de texto de la pantalla `team` |
-| Usar la cámara, el micrófono o la ubicación del celular | No | El marco no los permite |
+| Usar la cámara en la caja o en el panel del dueño | Sí, con revisión | `camera.business`, para las pantallas `team` y `merchant`. El comercio lo acepta al encenderlo. Cómo pedirla: [screens.md](screens.md#cámara) |
+| Usar la cámara de quien paga | Sí, con revisión, si acepta | `camera.customer`. El comercio lo acepta y, además, SALE le pregunta a cada persona en su celular |
+| Usar el micrófono o la ubicación | No | El marco no los permite. La cámara da solo video |
 | Saber de todos los pagos del comercio | Sí, con revisión | `events.all_payments`. El comercio lo acepta al encenderlo, o después si lo pides más tarde |
 | Reconocer a quien regresa | Sí, si acepta | `payer_purpose`. Recibe un código distinto en cada comercio, nunca su celular |
 | Guardar sus propios datos | Sí | En su base, separados por `install_id` |

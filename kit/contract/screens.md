@@ -15,7 +15,7 @@ https://ejemplo.mx/propina/?install_id=0198f2a0-…#PASE
 - El **pase** va después de `#` para que no llegue a los logs. Es una cadena opaca: mándala a tu servidor sin interpretarla.
 - `install_id` en la dirección **no prueba nada**: cualquiera lo puede cambiar. Úsalo para enseñar lo público y deja que SALE revise el pase.
 - En la pantalla `merchant`, confirma el pase con SALE en **cada** solicitud que lea o cambie algo.
-- El marco **no da acceso a la cámara**, al micrófono ni a la ubicación. Un lector de códigos de barras USB o Bluetooth sí sirve: escribe el código como un teclado en un campo de texto.
+- El marco no da el micrófono ni la ubicación, y la cámara solo si la pides (abajo). Un lector de códigos de barras USB o Bluetooth sirve siempre: escribe el código como un teclado en un campo de texto.
 
 ## La marca la pone SALE
 
@@ -30,8 +30,31 @@ La pantalla le habla a SALE con `parent.postMessage(mensaje, ORIGEN_DE_SALE)`. N
 |---|---|
 | `{ "type": "sale:ready" }` | Ya se puede usar. Sin él, a los 8 segundos SALE ofrece otra salida |
 | `{ "type": "sale:proposal", "proposalId": "…" }` | Ya hay propuesta. SALE sigue con el cobro |
+| `{ "type": "sale:camera" }` | Quieres usar la cámara. SALE te contesta (abajo) |
 
 Si no hay nada que ofrecer, por ejemplo un catálogo vacío, no mandes `sale:ready`: SALE deja escribir el monto.
+
+## Cámara
+
+Se pide en la ficha, con para qué la usas, en infinitivo y sin «tu» ni «su» (hasta 40 caracteres):
+
+```json
+"camera": { "business": "leer códigos de barras", "customer": "leer cupones" }
+```
+
+`business` es para las pantallas `team` y `merchant`, y `customer` para la de quien paga. SALE lo revisa al aprobar la ficha y cada comercio lo acepta al encender el módulo. Si cambias el motivo, el comercio lo vuelve a aceptar. Mientras no lo acepte, el marco se abre sin cámara.
+
+Antes de abrirla, pídela con `sale:camera` y espera la respuesta. SALE la manda a tu pantalla con su origen: revisa que `event.source` sea `parent` y `event.origin` el de SALE.
+
+```json
+{ "type": "sale:camera", "allowed": true }
+```
+
+- En `team` y `merchant` contesta de inmediato: `true` si el comercio la aceptó.
+- En `customer`, SALE le pregunta a la persona, con tu nombre, tu ícono y tu motivo, y recuerda lo que conteste en ese celular. Si dice que no, o si el comercio no la aceptó, contesta `false`.
+- Para darte la cámara, SALE **vuelve a abrir tu pantalla** y te contesta `true` en cuanto mandas `sale:ready`. Guarda antes lo que la persona llevaba, por ejemplo en `sessionStorage`, para no hacerla empezar de nuevo.
+- Con `allowed: true`, el navegador todavía puede preguntar o negarla: atrapa el error de `getUserMedia`. Pide solo video.
+- Con `false`, ofrece otra salida, como escribir el código a mano.
 
 ## Cabeceras obligatorias
 
