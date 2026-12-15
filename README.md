@@ -68,7 +68,7 @@ Primero te dice si se puede. Luego lo planea contigo, lo construye con pruebas y
 
 Tu pantalla se acomoda sola al marco donde la abre SALE: de **320 a 1440 px** de ancho, y bajito si giran el teléfono.
 `ui/sale.css` ya deja textos y campos en una columna que no se estira. Para usar todo el ancho pon `class="full"` en `body`, y `class="columns"` en una lista para repartirla en columnas. Lo demás, con `@media (min-width: …)`: ahí mide el marco, no la ventana.
-`expectFits`, en `e2e/sale.ts`, falla si algo se sale por un lado.
+`expectFits`, en `kit/e2e/sale.ts`, falla si algo se sale por un lado.
 
 ## Comandos
 
@@ -91,7 +91,9 @@ Cada módulo tiene su propia base, pero SALE atiende a uno a la vez: al último 
 
 ## Siempre al día
 
-Cada día, la acción **actualizar** de tu repositorio busca una versión nueva del kit y de SALE. Si tus pruebas pasan, la guarda en `main`. Si no pasan, no cambia nada y GitHub te avisa.
+Cada día, la acción **actualizar** de tu repositorio busca una versión nueva del kit, que trae también la de SALE con la que corren tus pruebas (`kit/sale-dev.env`). Si tus pruebas pasan, la guarda en `main`. Si no pasan, no cambia nada y GitHub te avisa.
+
+En un repositorio público, GitHub apaga la acción tras 60 días sin cambios. `make dev` te avisa cuando tu SALE tiene más de 30 días: vuelve a encenderla en la pestaña **Actions**, en **actualizar**, con **Enable workflow**.
 
 El kit no toca tus archivos. Lo que cambia en ellos (el `Makefile`, `e2e/sale.ts`, `CLAUDE.md`…) y cómo seguir si tus pruebas dejan de pasar está en [kit/CAMBIOS.md](kit/CAMBIOS.md). `make kit` te muestra lo nuevo, y la acción lo escribe en su commit.
 

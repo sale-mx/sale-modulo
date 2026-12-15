@@ -5,18 +5,26 @@ COMPOSE := docker compose -f dev/compose.yaml
 ENV := . dev/env.sh &&
 PLANTILLA := https://github.com/sale-mx/sale-modulo
 SALE ?= $(shell sed -n 's/^SALE_CORE_URL=//p' kit/produccion.env)
+# El SALE con el que se probó el kit. Para probar otro: SALE_DEV_IMAGE=ghcr.io/sale-mx/sale-dev:latest make dev
+export SALE_DEV_IMAGE ?= $(shell sed -n 's/^SALE_DEV_IMAGE=//p' kit/sale-dev.env)
 # Sin compilador de C (lo común en Windows), Go apaga cgo y -race no corre.
 RACE = $(if $(filter 1,$(shell go env CGO_ENABLED)),-race)
 SKILLS := sale-viabilidad dev-spec dev-feature dev-review dev-debug dev-pr dev-address-pr-feedback dev-sync-skills
 
-.PHONY: dev sale base puerto run check test e2e capturas conforme audit registro alta logs kit contrato stop
+.PHONY: dev sale vigente base puerto run check test e2e capturas conforme audit registro alta logs kit contrato stop
 
 dev: sale run ## Levanta todo. Tablero: http://localhost:8780
 
 sale: # SALE compilado y la base, sin el módulo
 	@$(COMPOSE) pull --quiet || echo "No se pudo actualizar SALE: sigo con el que ya está descargado."
 	@$(COMPOSE) up -d
+	@$(MAKE) --no-print-directory vigente
 	@echo "Tablero de SALE: http://localhost:8780"
+
+vigente: # Avisa si el SALE del kit tiene más de 30 días: la acción actualizar pudo haberse apagado
+	@creado=$$(docker image inspect --format '{{.Created}}' "$(SALE_DEV_IMAGE)" 2>/dev/null | cut -c1-10); \
+		limite=$$(date -u -v-30d +%F 2>/dev/null || date -u -d '30 days ago' +%F); \
+		test -z "$$creado" -o "$$creado" \> "$$limite" || echo "Tu SALE de desarrollo es del $$creado. Si hay uno más nuevo, make kit lo trae; si la acción actualizar no lo trajo, revisa en la pestaña Actions de GitHub que siga encendida: en un repositorio público, GitHub la apaga tras 60 días sin cambios." >&2
 
 base: # La base de este módulo, aparte de la de tus otros módulos
 	@$(COMPOSE) up -d --wait postgres
@@ -68,8 +76,12 @@ kit: ## Trae la última versión de kit/ y de sus skills. Lo tuyo no se toca: qu
 		test -z "$$nuevo" || printf 'Lo nuevo de la plantilla (kit/CAMBIOS.md):\n%s\n' "$$nuevo"
 	git restore --source=FETCH_HEAD -- kit $(SKILLS:%=.claude/skills/%)
 
-contrato: # Solo en la plantilla oficial: el contrato que viene dentro de SALE compilado
-	container=$$(docker create $${SALE_DEV_IMAGE:-ghcr.io/sale-mx/sale-dev:latest}) && docker cp --quiet "$$container:/contract/." kit/contract
+contrato: # Solo en la plantilla oficial: el SALE compilado más nuevo, su versión en kit/sale-dev.env y su contrato
+	docker pull --quiet ghcr.io/sale-mx/sale-dev:latest
+	imagen=$$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/sale-mx/sale-dev:latest) && \
+		container=$$(docker create "$$imagen") && \
+		{ docker cp --quiet "$$container:/contract/." kit/contract; copiado=$$?; docker rm --volumes "$$container" >/dev/null; test $$copiado = 0; } && \
+		sed -i.bak "s|^SALE_DEV_IMAGE=.*|SALE_DEV_IMAGE=$$imagen|" kit/sale-dev.env && rm kit/sale-dev.env.bak
 
 logs: ## Lo que dice SALE
 	$(COMPOSE) logs sale

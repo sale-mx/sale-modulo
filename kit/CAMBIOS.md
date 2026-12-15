@@ -2,6 +2,15 @@
 
 `make kit` y la acción **actualizar** reemplazan `kit/` y las skills. Lo demás es tuyo y no se toca: aquí está qué copiar de la [plantilla](https://github.com/sale-mx/sale-modulo) a tu módulo. Lo más nuevo va arriba.
 
+## 15 de diciembre de 2026: SALE de desarrollo fijo y ayudantes en el kit
+
+- `e2e/sale.ts`: cambia todo su contenido por esta línea. Los ayudantes ahora están en `kit/e2e/sale.ts` y llegan con el kit, junto con la versión de SALE con la que se probaron:
+  `export * from "../kit/e2e/sale";`
+- `e2e/tsconfig.check.json`: cópialo, y en `e2e/package.json` cambia el script `check` por `biome check .. && tsc --noEmit -p tsconfig.check.json`. Así `make check` revisa también los ayudantes del kit.
+- `Makefile`: cópialo. Usa el SALE de `kit/sale-dev.env` en lugar del más nuevo, así pasa lo mismo en tu computadora y en GitHub. Si ese SALE tiene más de 30 días, `make dev` te avisa. Para probar otro: `SALE_DEV_IMAGE=ghcr.io/sale-mx/sale-dev:latest make dev`.
+- `CLAUDE.md`: en el Mapa, copia las filas de `kit/sale-dev.env` y `kit/e2e/sale.ts`.
+- La acción **actualizar** es la que trae cada SALE nuevo. En un repositorio público, GitHub la apaga tras 60 días sin cambios: vuelve a encenderla en la pestaña **Actions**, en **actualizar**, con **Enable workflow**.
+
 ## 15 de diciembre de 2026: Windows, una base por módulo y capturas
 
 - `.github/workflows/actualizar.yml`: cópialo. El commit diario trae lo nuevo de este archivo.
