@@ -19,7 +19,7 @@ https://ejemplo.mx/propina/?install_id=0198f2a0-…#PASE
 
 ## La marca la pone SALE
 
-SALE escribe el nombre y el ícono de tu módulo arriba del marco ("Pides con…", "Módulo de…") y los repite en el comprobante, en el correo y en las ventas del comercio. No los pongas otra vez arriba de tu pantalla.
+SALE escribe el nombre y el ícono de tu módulo arriba del marco ("Pides con…", "Módulo de…") y los repite en el comprobante, en el correo, en las ventas del comercio y en la vista previa del enlace de un QR que te usa. No los pongas otra vez arriba de tu pantalla.
 El ícono se ve desde 20 px, con esquinas redondeadas: que llene el cuadro y no lleve texto.
 
 ## Mensajes
