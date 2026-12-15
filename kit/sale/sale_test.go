@@ -171,3 +171,15 @@ func checkLoud(t *testing.T, name string, w *httptest.ResponseRecorder, logged *
 	}
 	logged.Reset()
 }
+
+func TestReadJSONUpToAceptaHastaSuLimite(t *testing.T) {
+	big := `{"text":"` + strings.Repeat("a", 20<<10) + `"}`
+	for limit, accepts := range map[int64]bool{16 << 10: false, 32 << 10: true} {
+		var into struct{ Text string }
+		w := httptest.NewRecorder()
+		got := sale.ReadJSONUpTo(w, httptest.NewRequest(http.MethodPost, "/", strings.NewReader(big)), &into, limit)
+		if got != accepts || (!accepts && w.Code != http.StatusBadRequest) {
+			t.Errorf("con límite %d: aceptó %v, contestó %d", limit, got, w.Code)
+		}
+	}
+}

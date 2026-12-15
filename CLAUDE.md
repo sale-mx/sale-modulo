@@ -15,9 +15,11 @@ Quien pide el cambio puede no saber programar. Háblale en su idioma, corto y si
 
 Las decisiones que cambian qué hace el módulo o cómo se ve son de quien lo pidió: explícale las opciones en corto, con tu recomendación, y pregúntale. Lo que aprendas del proyecto y haya que recordar siempre va en este archivo o, con `dev-sync-skills`, en `.claude/skills/_shared/project-profile.md`.
 
-Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pidan. Cambia `internal/propina`, su migración (`00002`), su prueba en `e2e/` e `icon.png`, y en `sale.module.json` `id`, `name`, `description`, `website`, `keywords` y `business_types`. La migración `00001` se queda. Quién hizo el módulo no va en la ficha: lo registra SALE.
+Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pidan. Cambia `internal/propina`, su migración (`00002`), sus pruebas en `e2e/` (también `capturas.spec.ts`) e `icon.png`, en `sale.module.json` `id`, `name`, `description`, `website`, `keywords` y `business_types`, y en `README.modulo.md` el nombre, la descripción, los pies de las capturas y lo que guarda (`stores`). La migración `00001` se queda; la tuya puede ser la `00002`, porque cada `id` tiene su propia base local. Quién hizo el módulo no va en la ficha: lo registra SALE.
+Cuando funcione, `README.modulo.md` pasa a ser el `README.md`, con tus capturas de `make capturas`, y borra `.github/readme/`: esas imágenes son de SALE.
 
-**Publicar y registrar lo hace la persona**, siguiendo "Para publicarlo" del `README.md`. La llave la escribe ella en su terminal con `make registro`, y el secreto que le contesta lo pone ella en su servidor: nunca se los pidas en el chat ni los guardes en el repositorio. Tú preparas la ficha y le dices qué revisará SALE.
+**Publicar y registrar lo hace la persona**, siguiendo "Para publicarlo" de la [plantilla](https://github.com/sale-mx/sale-modulo#para-publicarlo). La llave la escribe ella en su terminal con `make registro`, y el secreto que le contesta lo pone ella en su servidor: nunca se los pidas en el chat ni los guardes en el repositorio. Tú preparas la ficha y le dices qué revisará SALE.
+Los comandos que le des para su terminal, cortos: lo largo, en variables (`MODULO=…`) o en un archivo con los pasos, porque una línea larga se parte al pegarla. En Windows todo va en Git Bash.
 
 ## Reglas
 
@@ -29,7 +31,7 @@ Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pid
 - **Cada pantalla, lo suyo:** antes de hacer o cambiar una, lee su tarjeta en `kit/contract/screens.md`: quién la ve, qué le llega, qué puede su pase y qué no. Cada una con sus propias rutas, y cada ruta propone con `ProposeFrom` y su pantalla.
 - **Pantallas:** nada de otros sitios, nada de estilos o scripts dentro del HTML. Usa `ui/sale.css` y `ui/sale.js`. Textos en español de México, de tú, cortos.
 - **Servicios ajenos:** solo desde el servidor, con límite de tiempo y declarados en `external_services`.
-- **No edites `kit/`** ni las skills que lista `SKILLS` en el `Makefile`: `make kit` y la acción diaria los reemplazan. Si le falta algo, resuélvelo en tu código y dilo; lo propio del proyecto va en `project-profile.md`.
+- **No edites `kit/`** ni las skills que lista `SKILLS` en el `Makefile`: `make kit` y la acción diaria los reemplazan. Si le falta algo, resuélvelo en tu código y dilo; lo propio del proyecto va en `project-profile.md`. Lo que la plantilla cambia fuera del kit está en `kit/CAMBIOS.md`: después de `make kit`, trae a tu módulo lo que diga.
 - **La ficha publicada no manda:** SALE usa la que aprobó. No quites ni muevas una ruta de `screens` o `events` hasta que apruebe la nueva; mientras, deja las dos. `make dev` toma tus cambios, ya aceptados, en cuanto reinicias `make run`; SALE de verdad, no. Reglas completas: `kit/contract/README.md`.
 - **El `id` no cambia nunca** después de registrarlo: otro `id` es otro módulo, con otra llave.
 - **La marca la pone SALE:** el nombre y el ícono del módulo van arriba del marco y en comprobantes; no los repitas arriba de tu pantalla.

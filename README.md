@@ -16,10 +16,22 @@ Este repositorio trae todo para hacer el tuyo: un módulo de ejemplo que funcion
 Necesitas [Docker](https://www.docker.com), [Go 1.27](https://go.dev), [Node 24](https://nodejs.org) y [pnpm](https://pnpm.io).
 
 1. Crea tu repositorio con el botón **Use this template** y clónalo.
-2. Instala las pruebas: `cd e2e && pnpm install && cd ..`
+2. Instala las pruebas y su navegador: `cd e2e && pnpm install && pnpm exec playwright install chromium && cd ..`
 3. Corre `make dev` y abre **http://localhost:8780**.
 
 En ese tablero pagas como cliente, aceptas el cobro como si fueras el banco, entras como comercio y ves cada evento que recibe tu módulo.
+
+### En Windows
+
+Corre todo en **Git Bash**, que viene con [Git para Windows](https://git-scm.com/download/win): el `Makefile` necesita bash. `make` no viene incluido; instálalo con Go desde PowerShell:
+
+```text
+winget install GoLang.Go ezwinports.make
+```
+
+Luego cierra y vuelve a abrir Git Bash. Si no encuentra `make`, corre `where.exe make` en PowerShell y agrega esa carpeta a tu `PATH` en `~/.bashrc`.
+
+Sin compilador de C, `make test` corre sin `-race`. El repositorio ya pide finales de línea LF (`.gitattributes`), así que no cambies `core.autocrlf`.
 
 ## Hazlo tuyo con Claude
 
@@ -37,7 +49,7 @@ Antes de empezar lee README.md, CLAUDE.md y kit/contract/capabilities.md, y trab
 Lo que quiero: [describe tu idea con tus palabras]
 ```
 
-Primero te dice si se puede. Luego lo planea contigo, lo construye con pruebas y lo revisa.
+Primero te dice si se puede. Luego lo planea contigo, lo construye con pruebas y lo revisa. Al final cambia este README por uno de tu módulo, con capturas de tus pantallas.
 
 ## O hazlo a mano
 
@@ -68,20 +80,20 @@ Tu pantalla se acomoda sola al marco donde la abre SALE: de **320 a 1440 px** de
 | `make conforme` | Revisa el contrato, con `make dev` corriendo                                  |
 | `make registro` | Registra tu módulo ya publicado con la llave que te dio SALE                  |
 | `make e2e`      | Contrato y pagos completos en un navegador                                    |
+| `make capturas` | Toma en `capturas/` tus pantallas para el README                              |
 | `make audit`    | Vulnerabilidades en dependencias                                              |
-| `make kit`      | Trae la última versión del kit                                                |
-| `make stop`     | Apaga SALE y olvida los datos de prueba                                       |
+| `make kit`      | Trae la última versión del kit y te dice qué copiar de lo demás               |
+| `make stop`     | Apaga SALE y olvida los datos de prueba de todos tus módulos                  |
 
 `make conforme` revisa la ficha y el ícono como SALE, menos lo que solo ve el registro: que el `id` y el nombre estén libres y que tu dirección sea https en internet. En `make dev` tu módulo sale como verificado y hecho por SALE; en SALE de verdad empieza "No verificado" y con tu nombre.
+
+Cada módulo tiene su propia base, pero SALE atiende a uno a la vez: al último en el que corriste `make dev`. Antes, detén el `make run` del otro; si se te olvida, `make` te avisa.
 
 ## Siempre al día
 
 Cada día, la acción **actualizar** de tu repositorio busca una versión nueva del kit y de SALE. Si tus pruebas pasan, la guarda en `main`. Si no pasan, no cambia nada y GitHub te avisa.
 
-Si no pasan porque el kit cambió algo que usas, aquí está cómo seguir:
-
-- `Propose(ctx, p)` ya no existe: es `ProposeFrom(ctx, sale.CustomerScreen, p)` en las rutas de quien paga y `ProposeFrom(ctx, sale.TeamScreen, p)` en las del equipo.
-- El pase ya no está en `location.hash`: `ui/sale.js` lo quita al cargar. Llama a tu servidor con `call`, que también manda una foto (`Blob`) tal cual.
+El kit no toca tus archivos. Lo que cambia en ellos (el `Makefile`, `e2e/sale.ts`, `CLAUDE.md`…) y cómo seguir si tus pruebas dejan de pasar está en [kit/CAMBIOS.md](kit/CAMBIOS.md). `make kit` te muestra lo nuevo, y la acción lo escribe en su commit.
 
 > [!IMPORTANT]
 > Por eso **no edites `kit/`**: se reemplaza completo.
@@ -96,6 +108,12 @@ Si no pasan porque el kit cambió algo que usas, aquí está cómo seguir:
 6. Corre `make registro DIRECCION=<la de tu módulo>` y pega la llave: te contesta el **secreto** una sola vez.
 7. Cambia el provisional por ese secreto en `SALE_MODULE_SECRET` de tu servidor. **Nunca lo pongas en el repositorio.**
 
+Si tu PostgreSQL también guarda otras bases, dale a tu módulo su propio usuario, con permisos solo sobre la suya. En Cloud SQL, el que crea `gcloud sql users create` tiene permisos sobre todas: crea el tuyo con SQL.
+
+En Git Bash, `gcloud` recibe `/server` como `C:/Program Files/Git/server`: empieza ese comando con `MSYS2_ARG_CONV_EXCL="/server"` y escribe `/server` aparte, no pegado a `=` (con `MSYS_NO_PATHCONV=1`, `gcloud` deja de funcionar).
+
+Si un comando es largo, guarda sus partes en variables cortas (`MODULO=…`) antes de pegarlo: una línea larga se puede partir al pegarla.
+
 Entra como **No verificado**: lo ven tu negocio y los que SALE le asigne a tu cuenta de creador. Cuando SALE revisa el código, los datos que guarda y los servicios que usa, lo verifica y lo ven todos. Solo aprueba módulos que cumplen [lo que permite la ley](kit/contract/legal.md). Si SALE quita un negocio de tu lista, se le apaga y deja de mandarte sus eventos.
 
 Si después cambias la ficha (nombre, ícono, pantallas, eventos o lo que pides), publícala y pide a SALE que la apruebe, al mismo correo: hasta entonces usa la que ya tiene. Desde que lo pides hasta que la aplica, no la vuelvas a publicar, y no quites ni muevas rutas. Si cambias de dirección o se filtra tu secreto, también se lo pides por ahí. **Nunca mandes una llave ni un secreto** por correo, en un issue ni en el chat. Todo esto, en [Cambiar la ficha](kit/contract/README.md#cambiar-la-ficha).
@@ -105,6 +123,6 @@ Si después cambias la ficha (nombre, ícono, pantallas, eventos o lo que pides)
 
 ## Licencia
 
-El código es [MIT](LICENSE). El nombre, el logo y las ilustraciones de SALE no están incluidos (tampoco las imágenes de `.github/readme/`: quítalas del README de tu módulo), y SALE compilado (`ghcr.io/sale-mx/sale-dev`) es solo para desarrollar y probar módulos.
+El código es [MIT](LICENSE). El nombre, el logo y las ilustraciones de SALE no están incluidos (tampoco las imágenes de `.github/readme/`: bórralas en tu módulo y usa `README.modulo.md`), y SALE compilado (`ghcr.io/sale-mx/sale-dev`) es solo para desarrollar y probar módulos.
 
 Claude, su logo y su mascota son marcas de Anthropic. SALE no está afiliado a Anthropic ni cuenta con su respaldo.

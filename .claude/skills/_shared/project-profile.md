@@ -26,6 +26,7 @@ Un solo repositorio. `scratch/` guarda planes y notas, fuera de Git. Guía gener
 | Contrato con SALE | `make conforme`, con `make dev` corriendo |
 | Flujo completo | `make e2e` |
 | Dependencias | `make audit` |
+| Capturas del README, cuando cambia una pantalla | `make capturas` |
 
 ## 4. Git
 

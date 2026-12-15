@@ -116,9 +116,14 @@ func ReplyProposal(w http.ResponseWriter, log *slog.Logger, proposalID string, e
 	}
 }
 
-// ReadJSON lee un cuerpo chico. Si no se entiende, ya contestó el error.
+// ReadJSON lee un cuerpo de hasta 16 KiB. Si no se entiende, ya contestó el error.
 func ReadJSON(w http.ResponseWriter, r *http.Request, into any) bool {
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBody)).Decode(into); err != nil {
+	return ReadJSONUpTo(w, r, into, maxBody)
+}
+
+// ReadJSONUpTo es ReadJSON para cuerpos más grandes, como una lista que se importa: limit en bytes.
+func ReadJSONUpTo(w http.ResponseWriter, r *http.Request, into any, limit int64) bool {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit)).Decode(into); err != nil {
 		ReplyError(w, http.StatusBadRequest, "No entendimos la solicitud.")
 		return false
 	}
