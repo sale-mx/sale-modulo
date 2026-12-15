@@ -14,6 +14,7 @@ Qué hace cada pantalla, qué recibe y qué no puede: [su tarjeta en screens.md]
 | Que el dueño lo configure y vea lo suyo | Sí | [Pantalla `merchant`](screens.md#merchant-el-dueño), preguntando por su pase en cada solicitud |
 | Saber que se pagó lo que propuso | Sí | Evento `payment.paid` |
 | Saber en qué QR (mesa o caja) se pidió | Sí | `point` del evento `payment.paid` |
+| Saber que el comercio cobró fuera de SALE lo que propuso, como en efectivo | Sí | Evento `payment.closed_outside`. No es un pago: sin `payer_ref`, puntos, premios ni comprobantes |
 | Leer códigos de barras en la caja | Sí | Con un lector USB o Bluetooth, que escribe en un campo de texto de la pantalla `team` |
 | Usar la cámara en la caja o en el panel del dueño | Sí, con revisión | `camera.business`, para las pantallas `team` y `merchant`. El comercio lo acepta al encenderlo. Cómo pedirla: [screens.md](screens.md#cámara) |
 | Usar la cámara de quien paga | Sí, con revisión, si acepta | `camera.customer`. El comercio lo acepta y, además, SALE le pregunta a cada persona en su celular |
