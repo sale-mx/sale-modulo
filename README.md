@@ -91,7 +91,7 @@ Cada día, la acción **actualizar** de tu repositorio busca una versión nueva 
 6. Corre `make registro SALE=<SALE_CORE_URL> DIRECCION=<la de tu módulo>` y pega la llave: te contesta el **secreto** una sola vez.
 7. Cambia el provisional por ese secreto en `SALE_MODULE_SECRET` de tu servidor. **Nunca lo pongas en el repositorio.**
 
-Entra como **No verificado**: lo ven tu negocio y los que SALE le asigne a tu cuenta de creador. Cuando SALE revisa el código, los datos que guarda y los servicios que usa, lo verifica y lo ven todos. Si SALE quita un negocio de tu lista, se le apaga y deja de mandarte sus eventos.
+Entra como **No verificado**: lo ven tu negocio y los que SALE le asigne a tu cuenta de creador. Cuando SALE revisa el código, los datos que guarda y los servicios que usa, lo verifica y lo ven todos. Solo aprueba módulos que cumplen [lo que permite la ley](kit/contract/legal.md). Si SALE quita un negocio de tu lista, se le apaga y deja de mandarte sus eventos.
 
 Si después cambias la ficha (nombre, ícono, pantallas, eventos o lo que pides), publícala y pide a SALE que la apruebe, al mismo correo: hasta entonces usa la que ya tiene. Desde que lo pides hasta que la aplica, no la vuelvas a publicar, y no quites ni muevas rutas. Si cambias de dirección o se filtra tu secreto, también se lo pides por ahí. **Nunca mandes una llave ni un secreto** por correo, en un issue ni en el chat. Todo esto, en [Cambiar la ficha](kit/contract/README.md#cambiar-la-ficha).
 
