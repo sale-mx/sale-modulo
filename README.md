@@ -78,6 +78,11 @@ Tu pantalla se acomoda sola al marco donde la abre SALE: de **320 a 1440 px** de
 
 Cada día, la acción **actualizar** de tu repositorio busca una versión nueva del kit y de SALE. Si tus pruebas pasan, la guarda en `main`. Si no pasan, no cambia nada y GitHub te avisa.
 
+Si no pasan porque el kit cambió algo que usas, aquí está cómo seguir:
+
+- `Propose(ctx, p)` ya no existe: es `ProposeFrom(ctx, sale.CustomerScreen, p)` en las rutas de quien paga y `ProposeFrom(ctx, sale.TeamScreen, p)` en las del equipo.
+- El pase ya no está en `location.hash`: `ui/sale.js` lo quita al cargar. Llama a tu servidor con `call`, que también manda una foto (`Blob`) tal cual.
+
 > [!IMPORTANT]
 > Por eso **no edites `kit/`**: se reemplaza completo.
 

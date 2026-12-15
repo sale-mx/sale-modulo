@@ -23,7 +23,7 @@ Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pid
 
 - **Dinero en centavos enteros.** El total lo calcula el servidor con sus propios precios, nunca el navegador.
 - **Solo `payment.paid` prueba un pago.** Con una cuenta de prueba se cobra $0.01 aunque el pedido sume más: guarda tu total al proponer.
-- **Todo va separado por `install_id`.** Lo privado pasa por `AsMerchant`, en cada solicitud.
+- **Todo va separado por `install_id`.** Lo que una pantalla lee o guarda pasa por `AsCustomer`, `AsTeam` o `AsMerchant`, en cada solicitud, con el `install_id` que devuelven y no el de la dirección.
 - **Ningún dato personal de quien paga.** Nunca pidas celular, tarjeta ni contraseñas. Si guardas algo por `payer_ref`, bórralo con `payer.forgotten`.
 - **Secretos, pases y `payer_ref`** nunca en logs, errores, pruebas ni Git.
 - **Cada pantalla, lo suyo:** antes de hacer o cambiar una, lee su tarjeta en `kit/contract/screens.md`: quién la ve, qué le llega, qué puede su pase y qué no. Cada una con sus propias rutas, y cada ruta propone con `ProposeFrom` y su pantalla.
@@ -43,11 +43,11 @@ Si el módulo todavía es Propina, es el ejemplo: sustitúyelo por el que te pid
 
 ## Mapa
 
-| Dónde               | Qué                                                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `kit/contract/`     | El contrato: `capabilities.md`, `screens.md`, `events.md`, `openapi.yaml`, `schemas/`                                        |
-| `kit/sale/`         | `Client` (`ProposeFrom`, `AsMerchant`), `Receiver` (eventos), `Render` (pantallas), `OpenDB`, `Migrate`, `Handler` y `Serve` |
-| `kit/saletest/`     | Base aparte, eventos firmados y un SALE falso para las pruebas                                                               |
-| `internal/propina/` | El ejemplo: lógica, una pantalla por cada una de la ficha, con sus rutas, y pruebas                                          |
-| `cmd/server/`       | Variables, rutas y arranque                                                                                                  |
-| `e2e/sale.ts`       | Abrir cada pantalla, pagar y entrar como comercio en las pruebas de navegador                                                |
+| Dónde               | Qué                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kit/contract/`     | El contrato: `capabilities.md`, `screens.md`, `events.md`, `openapi.yaml`, `schemas/`                                                                |
+| `kit/sale/`         | `Client` (`ProposeFrom`, `AsCustomer`, `AsTeam`, `AsMerchant`), `Receiver` (eventos), `Render` (pantallas), `OpenDB`, `Migrate`, `Handler` y `Serve` |
+| `kit/saletest/`     | Base aparte, eventos firmados y un SALE falso para las pruebas                                                                                       |
+| `internal/propina/` | El ejemplo: lógica, una pantalla por cada una de la ficha, con sus rutas, y pruebas                                                                  |
+| `cmd/server/`       | Variables, rutas y arranque                                                                                                                          |
+| `e2e/sale.ts`       | Abrir cada pantalla, pagar y entrar como comercio en las pruebas de navegador                                                                        |

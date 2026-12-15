@@ -65,10 +65,10 @@ paths:
         default: { $ref: "#/components/responses/Error" }
   /modules/v1/{module}/sessions:
     post:
-      summary: Pregunta de quién es el pase de la pantalla del dueño
+      summary: Pregunta de quién es el pase de una pantalla
       description: >-
-        Solo con el pase de la pantalla merchant: el de customer o team es wrong_screen. Pregúntalo en cada solicitud.
-        Deja de servir cuando el dueño cierra sesión o apaga el módulo. Qué puede cada pantalla: screens.md.
+        Pregúntalo en cada solicitud que lea o cambie algo: SALE revisa el pase en ese momento. Di la pantalla en screen;
+        sin ella, solo sirve el pase de merchant. Uno de otra pantalla es wrong_screen. Qué puede cada pantalla: screens.md.
       parameters: *signed
       requestBody:
         required: true
@@ -77,7 +77,9 @@ paths:
             schema:
               type: object
               required: [session_token]
-              properties: { session_token: { type: string } }
+              properties:
+                session_token: { type: string }
+                screen: { enum: [customer, team, merchant], description: "La pantalla que pregunta. Sin ella, merchant." }
       responses:
         "200":
           description: El pase sirve
