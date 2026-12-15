@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectFits, openCustomerScreen, openMerchantScreen, pay } from "./sale";
+import { expectFits, openCustomerScreen, openMerchantScreen, openTeamScreen, pay } from "./sale";
 
 test("la propina que elige quien paga llega al comercio", async ({ page, browser }) => {
   const owner = await (await browser.newContext()).newPage();
@@ -24,9 +24,20 @@ test("la propina que elige quien paga llega al comercio", async ({ page, browser
   }).toPass({ timeout: 15_000 });
 });
 
+test("el equipo arma la cuenta en SALE Cobros", async ({ page }) => {
+  const bill = await openTeamScreen(page, "propina");
+  await expect(bill.getByRole("heading", { name: "Arma la cuenta" })).toBeVisible();
+  await bill.getByLabel("Total de la cuenta").fill("250");
+  await bill.getByRole("button", { name: "Seguir con $250.00" }).click();
+  await expect(page).toHaveURL(/\/comercio\/cobrar\/[0-9a-f-]{36}/);
+  await expect(page.getByText("$250.00", { exact: true })).toBeVisible();
+});
+
 test("las pantallas caben en celular, tablet y computadora", async ({ page }) => {
   await openMerchantScreen(page, "propina");
   await expectFits(page, "Porcentajes que ofreces");
   await openCustomerScreen(page, "propina");
+  await expectFits(page, "Total de la cuenta");
+  await openTeamScreen(page, "propina");
   await expectFits(page, "Total de la cuenta");
 });

@@ -35,15 +35,31 @@ export async function pay(page: Page) {
   await expect(page.getByRole("heading", { name: /Ya pagaste/ })).toBeVisible({ timeout: 15_000 });
 }
 
-/** Entra como el dueño del comercio de ejemplo a la configuración del módulo. */
-export async function openMerchantScreen(page: Page, module: string) {
+async function signInAsOwner(page: Page) {
   // Cinco entradas fallidas bloquean la cuenta; las correctas no cuentan.
   const response = await page.request.post("/api/merchant/login", {
     data: { email: "dueno@ejemplo.mx", password: "desarrollo" },
   });
   expect(response.ok()).toBe(true);
+}
+
+/** Entra como el dueño del comercio de ejemplo a la configuración del módulo. */
+export async function openMerchantScreen(page: Page, module: string) {
+  await signInAsOwner(page);
   await waitForModule(page, module);
   await page.goto(`/panel/modulos/${module}`);
+  return page.frameLocator("iframe");
+}
+
+/** Entra a SALE Cobros como el dueño, que también cobra, y arma la cuenta con el módulo en su QR de ejemplo. */
+export async function openTeamScreen(page: Page, module: string) {
+  await signInAsOwner(page);
+  const qr = await waitForModule(page, module);
+  const { qrs } = await (await page.request.get("/api/merchant/qrs")).json();
+  const point = qrs.find((one: { slug: string }) => one.slug === qr);
+  // En una pestaña, SALE Cobros pide instalarla primero; las pruebas la usan ahí.
+  await page.addInitScript(() => sessionStorage.setItem("cobros-en-el-navegador", ""));
+  await page.goto(`/comercio/cobrar/modulo/${module}?qr=${point.id}`);
   return page.frameLocator("iframe");
 }
 

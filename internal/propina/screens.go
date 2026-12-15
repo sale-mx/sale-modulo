@@ -15,10 +15,15 @@ var files embed.FS
 
 var pages = template.Must(template.ParseFS(files, "screens/*.html"))
 
+// Routes da a cada pantalla de la ficha sus propias rutas: qué ve y qué puede cada una, en kit/contract/screens.md.
 func (s *Service) Routes(mux *http.ServeMux) {
-	mux.HandleFunc("GET /{$}", s.showBill("¿Cuánto es tu cuenta?", s.origins.Customer))
-	mux.HandleFunc("GET /team", s.showBill("Arma la cuenta", s.origins.Team))
-	mux.HandleFunc("POST /proposals", s.propose)
+	// customer: quien paga elige la propina.
+	mux.HandleFunc("GET /{$}", s.showBill("customer.html", s.origins.Customer))
+	mux.HandleFunc("POST /proposals", s.propose(sale.CustomerScreen))
+	// team: el equipo escribe la cuenta en SALE Cobros.
+	mux.HandleFunc("GET /team", s.showBill("team.html", s.origins.Team))
+	mux.HandleFunc("POST /team/proposals", s.propose(sale.TeamScreen))
+	// merchant: el dueño elige los porcentajes. Lo privado pasa por AsMerchant.
 	mux.HandleFunc("GET /settings", func(w http.ResponseWriter, _ *http.Request) {
 		sale.Render(w, s.log, pages, "settings.html", s.origins.Merchant, map[string]any{"MaxPercents": maxPercents})
 	})
@@ -34,8 +39,8 @@ func (s *Service) Routes(mux *http.ServeMux) {
 	})
 }
 
-// showBill enseña la misma pantalla a quien paga y al equipo: solo cambian el título y desde dónde se abre.
-func (s *Service) showBill(title, origin string) http.HandlerFunc {
+// showBill dibuja la cuenta con lo público de la instalación: install_id no prueba nada hasta proponer.
+func (s *Service) showBill(page, origin string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		install, err := sale.InstallID(r)
 		if err != nil {
@@ -48,21 +53,23 @@ func (s *Service) showBill(title, origin string) http.HandlerFunc {
 			http.Error(w, "No pudimos abrir esta pantalla.", http.StatusInternalServerError)
 			return
 		}
-		sale.Render(w, s.log, pages, "bill.html", origin, map[string]any{"Title": title, "Percents": percents, "MaxBill": maxBillCents / 100})
+		sale.Render(w, s.log, pages, page, origin, map[string]any{"Percents": percents, "MaxBill": maxBillCents / 100})
 	}
 }
 
-func (s *Service) propose(w http.ResponseWriter, r *http.Request) {
-	var bill Bill
-	if !sale.ReadJSON(w, r, &bill) {
-		return
+func (s *Service) propose(screen sale.Screen) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		var bill Bill
+		if !sale.ReadJSON(w, r, &bill) {
+			return
+		}
+		proposal, err := s.Propose(r.Context(), screen, sale.Pass(r), bill)
+		if errors.Is(err, ErrInvalidBill) {
+			sale.ReplyError(w, http.StatusBadRequest, fmt.Sprintf("Escribe una cuenta de $0.01 a $%d y elige una de las propinas.", maxBillCents/100))
+			return
+		}
+		sale.ReplyProposal(w, s.log, proposal, err)
 	}
-	proposal, err := s.Propose(r.Context(), sale.Pass(r), bill)
-	if errors.Is(err, ErrInvalidBill) {
-		sale.ReplyError(w, http.StatusBadRequest, fmt.Sprintf("Escribe una cuenta de $0.01 a $%d y elige una de las propinas.", maxBillCents/100))
-		return
-	}
-	sale.ReplyProposal(w, s.log, proposal, err)
 }
 
 func (s *Service) readSettings(w http.ResponseWriter, r *http.Request, merchant sale.Merchant) {

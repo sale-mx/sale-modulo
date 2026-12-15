@@ -8,8 +8,8 @@
     <script type="module" src="bill.js"></script>
   </head>
   <body data-sale-origin="{{.SaleOrigin}}">
-    <h1>{{.Title}}</h1>
-    <form>
+    <h1>¿Cuánto es tu cuenta?</h1>
+    <form data-proposals="proposals">
       <label>
         Total de la cuenta, en pesos
         <input name="bill" type="number" inputmode="decimal" min="0.01" max="{{.MaxBill}}" step="0.01" placeholder="0.00" required />

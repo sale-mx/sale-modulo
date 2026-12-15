@@ -52,7 +52,7 @@ func TestElServidorCalculaLaPropina(t *testing.T) {
 		{"sin propina", propina.Bill{BillCents: 10000}, 10000, "Cuenta"},
 	} {
 		c.bill.InstallID = uuid.New()
-		if _, err := m.tips.Propose(t.Context(), "pase", c.bill); err != nil {
+		if _, err := m.tips.Propose(t.Context(), sale.CustomerScreen, "pase", c.bill); err != nil {
 			t.Fatalf("%s: %v", c.name, err)
 		}
 		sent := m.core.Proposals()
@@ -76,6 +76,20 @@ func TestElServidorCalculaLaPropina(t *testing.T) {
 	}
 }
 
+func TestCadaPantallaProponeConLaSuya(t *testing.T) {
+	m := newModule(t)
+	install := uuid.NewString()
+	for path, screen := range map[string]sale.Screen{"/proposals": sale.CustomerScreen, "/team/proposals": sale.TeamScreen} {
+		if w := m.do("POST", path, `{"install_id":"`+install+`","bill_cents":10000,"percent":10}`); w.Code != http.StatusCreated {
+			t.Fatalf("%s: %d %s", path, w.Code, w.Body)
+		}
+		sent := m.core.Proposals()
+		if last := sent[len(sent)-1]; last.Screen != screen {
+			t.Errorf("%s propuso desde %q", path, last.Screen)
+		}
+	}
+}
+
 func TestLoQueRechazaSaleSeLeDiceALaPersona(t *testing.T) {
 	m := newModule(t)
 	m.core.Reject("Este QR está en pausa.")
@@ -93,7 +107,7 @@ func TestSoloCuentanLasPropinasPagadas(t *testing.T) {
 	m := newModule(t)
 	install := uuid.New()
 	for range 2 {
-		if _, err := m.tips.Propose(t.Context(), "pase", propina.Bill{InstallID: install, BillCents: 10000, Percent: 10}); err != nil {
+		if _, err := m.tips.Propose(t.Context(), sale.CustomerScreen, "pase", propina.Bill{InstallID: install, BillCents: 10000, Percent: 10}); err != nil {
 			t.Fatal(err)
 		}
 	}

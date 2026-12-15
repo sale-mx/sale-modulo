@@ -47,7 +47,7 @@ type Bill struct {
 }
 
 // Propose calcula la propina con los porcentajes del comercio, nunca con un total que mande el navegador.
-func (s *Service) Propose(ctx context.Context, pass string, bill Bill) (proposalID string, err error) {
+func (s *Service) Propose(ctx context.Context, screen sale.Screen, pass string, bill Bill) (proposalID string, err error) {
 	percents, err := s.Percents(ctx, bill.InstallID)
 	if err != nil {
 		return "", err
@@ -57,7 +57,7 @@ func (s *Service) Propose(ctx context.Context, pass string, bill Bill) (proposal
 	}
 	tipCents := tipOf(bill.BillCents, bill.Percent)
 	id := uuid.New()
-	proposalID, err = s.sale.Propose(ctx, sale.Proposal{
+	proposalID, err = s.sale.ProposeFrom(ctx, screen, sale.Proposal{
 		SessionToken: pass, InstallID: bill.InstallID, AmountCents: bill.BillCents + tipCents,
 		Concept: conceptOf(bill.Percent), Metadata: map[string]string{"tip_id": id.String()},
 	})

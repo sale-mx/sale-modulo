@@ -13,7 +13,8 @@ form.addEventListener("input", () => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  attempt(() => propose("proposals", { bill_cents: billCents(), percent: percent() }));
+  // Cada pantalla propone en su propia ruta: el servidor le dice a SALE de cuál viene.
+  attempt(() => propose(form.dataset.proposals, { bill_cents: billCents(), percent: percent() }));
 });
 
 ready();
