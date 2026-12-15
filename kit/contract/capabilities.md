@@ -22,6 +22,8 @@ Antes de construir, parte la idea en necesidades y busca cada una aquí. **Lo qu
 | Ver datos de otro módulo o de otro comercio | No | |
 | Cargar en su pantalla recursos de otros sitios | No | Letras, imágenes y scripts van en el propio módulo |
 | Crear un cobro para un pedido que nace en otro sitio, como una tienda en línea | Todavía no | Está previsto como `POST /modules/v1/{module}/links` |
+| Cobrarle una cuota al comercio por usar el módulo | Todavía no | Con `"is_paid": true` el comercio lo ve como "Gratis por ahora" |
+| Que todos los comercios lo vean | Al verificarlo | Entra "No verificado": solo lo ven los negocios que SALE asigna a quien lo hizo |
 
 ## Límites
 

@@ -9,7 +9,7 @@
     "$schema": { "type": "string" },
     "contract": { "const": "1", "description": "Versión mayor del contrato." },
     "id": { "type": "string", "pattern": "^[a-z]{2,20}$", "description": "Identificador único. No cambia ni se reutiliza." },
-    "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Nombre que ven el comercio y quien paga. No puede repetirse ni parecer de SALE, de un banco o de CoDi." },
+    "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Nombre que ven el comercio y quien paga. No puede repetirse (se compara sin acentos, mayúsculas, espacios ni signos) ni parecer de SALE, de un banco o de un medio de pago. Tampoco lleva direcciones web, correos, teléfonos ni letras de otros alfabetos." },
     "description": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Qué le resuelve al comercio, dicho en una frase: «Tus clientes piden y pagan desde su mesa»." },
     "operator": {
       "type": "object",

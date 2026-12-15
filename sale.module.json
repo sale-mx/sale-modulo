@@ -4,7 +4,6 @@
   "id": "propina",
   "name": "Propina",
   "description": "Tus clientes eligen cuánta propina dejar antes de pagar su cuenta.",
-  "operator": { "name": "SALE", "contact": "https://github.com/sale-mx/sale-modulo" },
   "icon": "/icon.png",
   "website": "https://github.com/sale-mx/sale-modulo",
   "keywords": ["propina", "propinas", "meseros", "servicio", "cuenta"],
