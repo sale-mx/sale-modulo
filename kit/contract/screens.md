@@ -67,3 +67,23 @@ Antes de abrirla, pídela con `sale:camera` y espera la respuesta. SALE la manda
 `customer` se abre desde SALE, `team` desde SALE Cobros y `merchant` desde SALE Negocio. Cada app tiene su propio origen.
 
 El marco no deja abrir ventanas ni cambiar de página: solo scripts, formularios y el propio origen.
+
+### Imágenes que no vienen de tu servidor
+
+Con `default-src 'self'` la pantalla solo carga imágenes de tu propio origen: un `<img>` con `blob:` o `data:` no se ve.
+
+Para enseñar la foto que la persona acaba de elegir, antes de subirla, dibújala en un `<canvas>`; no hace falta aflojar la política. Achícala: en iPhone un `<canvas>` de más de 16 millones de píxeles no dibuja, y una foto de un celular reciente pasa de eso.
+
+```js
+input.addEventListener("change", async () => {
+  const bitmap = await createImageBitmap(input.files[0]).catch(() => null);
+  if (!bitmap) return; // No es una imagen que el navegador sepa leer.
+  const scale = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+});
+```
+
+Ponle `role="img"` y un `aria-label` al `<canvas>`, como el `alt` de una imagen.
