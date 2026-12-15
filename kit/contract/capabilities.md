@@ -1,12 +1,15 @@
 # Qué puede hacer un módulo
 
 Antes de construir, parte la idea en necesidades y busca cada una aquí. **Lo que no está en la tabla no existe:** se pide, no se improvisa.
+Qué hace cada pantalla, qué recibe y qué no puede: [su tarjeta en screens.md](screens.md).
 
 | Necesidad | ¿Se puede? | Cómo |
 |---|---|---|
-| Que quien paga arme su pedido al escanear un QR | Sí | Pantalla `customer` y una propuesta |
-| Que el equipo arme la cuenta en SALE Cobros | Sí | Pantalla `team` y una propuesta |
-| Que el dueño lo configure | Sí | Pantalla `merchant` |
+| Que quien paga arme su pedido al escanear un QR | Sí | [Pantalla `customer`](screens.md#customer-quien-paga) y una propuesta |
+| Que el equipo arme la cuenta en SALE Cobros | Sí | [Pantalla `team`](screens.md#team-el-equipo-del-comercio) y una propuesta |
+| Que solo el equipo dé un descuento o un precio libre | Sí | Propuesta con `"screen": "team"`: SALE rechaza el pase de quien paga |
+| Que el equipo vea pedidos, ventas o ajustes en SALE Cobros | No | El pase de `team` no lee nada privado. Eso va en la pantalla `merchant` |
+| Que el dueño lo configure y vea lo suyo | Sí | [Pantalla `merchant`](screens.md#merchant-el-dueño), preguntando por su pase en cada solicitud |
 | Saber que se pagó lo que propuso | Sí | Evento `payment.paid` |
 | Saber en qué QR (mesa o caja) se pidió | Sí | `point` del evento `payment.paid` |
 | Leer códigos de barras en la caja | Sí | Con un lector USB o Bluetooth, que escribe en un campo de texto de la pantalla `team` |
@@ -32,7 +35,7 @@ Antes de construir, parte la idea en necesidades y busca cada una aquí. **Lo qu
 
 ## Límites
 
-- Propuestas: 30 cada 10 minutos por persona que paga y 120 por quien cobra. Cada una vence en 10 minutos.
+- Propuestas: cada una vence en 10 minutos. Cuántas por persona, en la tarjeta de su pantalla.
 - Concepto: hasta 40 caracteres.
 - Cada solicitud a SALE pesa hasta 16 KB.
-- El pase de quien paga dura 15 minutos. El del comercio y el del equipo, hasta 12 horas o hasta que cierren sesión.
+- Cuánto dura cada pase, en la tarjeta de su pantalla.

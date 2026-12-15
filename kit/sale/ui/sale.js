@@ -6,7 +6,7 @@ const NO_CONNECTION = "No hay conexión. Intenta otra vez.";
 
 const tellSale = (message) => parent.postMessage(message, document.body.dataset.saleOrigin);
 
-/** Avisa que la pantalla ya se puede usar. Si no hay nada que ofrecer, no se llama: SALE deja escribir el monto. */
+/** Avisa que la pantalla ya se puede usar. Sin él, SALE avisa que no carga: qué ofrece en cada pantalla, en kit/contract/screens.md. */
 export const ready = () => tellSale({ type: "sale:ready" });
 
 const formatter = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });

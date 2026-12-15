@@ -18,6 +18,9 @@ import (
 
 const coreTimeout = 10 * time.Second
 
+// ErrWrongScreen es un error del módulo, no de la persona: usó el pase de una pantalla en las rutas de otra.
+var ErrWrongScreen = errors.New("SALE rechazó el pase: es de otra pantalla del módulo (kit/contract/screens.md)")
+
 // RejectedError trae un mensaje de SALE que sí se le puede mostrar a la persona.
 type RejectedError struct{ Message string }
 
@@ -47,15 +50,32 @@ func newSigner(secret string) (*standardwebhooks.Webhook, error) {
 	return signer, nil
 }
 
+// Screen es la pantalla que propone: SALE rechaza el pase de cualquier otra.
+type Screen string
+
+const (
+	CustomerScreen Screen = "customer"
+	TeamScreen     Screen = "team"
+)
+
 type Proposal struct {
-	SessionToken string            `json:"session_token"`
-	InstallID    uuid.UUID         `json:"install_id"`
-	AmountCents  int64             `json:"amount_cents"`
-	Concept      string            `json:"concept"`
-	Metadata     map[string]string `json:"metadata"`
+	SessionToken string    `json:"session_token"`
+	InstallID    uuid.UUID `json:"install_id"`
+	// Screen la pone ProposeFrom.
+	Screen      Screen            `json:"screen,omitempty"`
+	AmountCents int64             `json:"amount_cents"`
+	Concept     string            `json:"concept"`
+	Metadata    map[string]string `json:"metadata"`
 }
 
-// Propose registra el monto en SALE y devuelve el identificador que el navegador puede llevar.
+// ProposeFrom registra el monto en SALE diciendo desde qué pantalla. Así lo que solo da el equipo,
+// como un descuento, no lo pide quien paga con su pase: SALE contesta ErrWrongScreen.
+func (c *Client) ProposeFrom(ctx context.Context, screen Screen, p Proposal) (id string, err error) {
+	p.Screen = screen
+	return c.Propose(ctx, p)
+}
+
+// Propose registra el monto sin decir la pantalla: SALE acepta el pase de customer o de team. Mejor ProposeFrom.
 func (c *Client) Propose(ctx context.Context, p Proposal) (id string, err error) {
 	var out struct {
 		ProposalID string `json:"proposal_id"`
@@ -104,11 +124,15 @@ func (c *Client) post(ctx context.Context, path string, in, out any) error {
 func rejection(status int, answer *json.Decoder) error {
 	var out struct {
 		Error struct {
+			Code    string `json:"code"`
 			Message string `json:"message"`
 		} `json:"error"`
 	}
 	if err := answer.Decode(&out); err != nil {
 		return fmt.Errorf("leer la respuesta de SALE (%d): %w", status, err)
+	}
+	if out.Error.Code == "wrong_screen" {
+		return ErrWrongScreen
 	}
 	// 401 y 403 son del módulo, por su firma o por estar suspendido: la persona no los puede corregir.
 	if status/100 == 4 && status != http.StatusUnauthorized && status != http.StatusForbidden {

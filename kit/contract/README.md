@@ -6,7 +6,7 @@ Un módulo es un programa aparte que se conecta a SALE **solo por red**, en el l
 | Archivo | Qué trae |
 |---|---|
 | [capabilities.md](capabilities.md) | Qué puede y qué no puede hacer un módulo. Empieza aquí |
-| [screens.md](screens.md) | Cómo se abren sus pantallas dentro de SALE y cómo le hablan |
+| [screens.md](screens.md) | Una tarjeta por pantalla: quién la ve, qué recibe, qué puede su pase y qué no. Cómo le habla a SALE |
 | [events.md](events.md) | Cómo se entera de los pagos |
 | [openapi.yaml](openapi.yaml) | Lo que le puede pedir a SALE |
 | [schemas/](schemas) | La forma exacta de la ficha, los eventos y las propuestas |

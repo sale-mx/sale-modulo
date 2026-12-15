@@ -12,7 +12,11 @@ import (
 	"github.com/google/uuid"
 )
 
-const maxBody = 16 << 10
+const (
+	maxBody = 16 << 10
+	// brokenScreen es lo que lee la persona cuando el módulo usa un pase donde no va: volver a abrir no lo arregla.
+	brokenScreen = "Esta pantalla tiene un error. Avísale al comercio."
+)
 
 //go:embed ui/sale.css ui/sale.js
 var ui embed.FS
@@ -66,6 +70,9 @@ func (c *Client) AsMerchant(log *slog.Logger, next func(http.ResponseWriter, *ht
 		merchant, err := c.CheckMerchant(r.Context(), Pass(r))
 		var rejected *RejectedError
 		switch {
+		case errors.Is(err, ErrWrongScreen):
+			log.Error("AsMerchant recibió el pase de otra pantalla: úsalo solo en las rutas de la pantalla merchant", "error", err)
+			ReplyError(w, http.StatusInternalServerError, brokenScreen)
 		case errors.As(err, &rejected):
 			ReplyError(w, http.StatusUnauthorized, "Tu sesión venció. Vuelve a abrir el módulo desde tu panel.")
 		case err != nil:
@@ -81,6 +88,9 @@ func (c *Client) AsMerchant(log *slog.Logger, next func(http.ResponseWriter, *ht
 func ReplyProposal(w http.ResponseWriter, log *slog.Logger, proposalID string, err error) {
 	var rejected *RejectedError
 	switch {
+	case errors.Is(err, ErrWrongScreen):
+		log.Error("se propuso con el pase de otra pantalla: cada pantalla propone con la suya, en sus propias rutas", "error", err)
+		ReplyError(w, http.StatusInternalServerError, brokenScreen)
 	case errors.As(err, &rejected):
 		ReplyError(w, http.StatusConflict, rejected.Message)
 	case err != nil:
