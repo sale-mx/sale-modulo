@@ -5,7 +5,7 @@
 **[Empieza](#empieza)** · **[Con Claude](#hazlo-tuyo-con-claude)** · **[A mano](#o-hazlo-a-mano)** · **[Comandos](#comandos)** · **[Publicar](#para-publicarlo)** · **[El contrato](kit/contract/README.md)**
 
 SALE es una forma de pagar con CoDi en México: escaneas un QR, aceptas en la app de tu banco y listo.
-Un **módulo** le agrega algo a ese pago: un menú, propina, puntos, una rifa. Vive en tu servidor y se conecta a SALE por red.
+Un **módulo** le agrega algo a ese pago: un menú, propina, puntos, un lector de códigos de barras para la caja. Vive en tu servidor y se conecta a SALE por red.
 
 Este repositorio trae todo para hacer el tuyo: un módulo de ejemplo que funciona (Propina), el contrato, piezas listas y **SALE completo en tu computadora**, con banco y dinero de mentira.
 
